@@ -1,153 +1,174 @@
 @import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/jetbrains-mono";
 
 /*
- * tailwindcss-animate supplies the `animate-in` / `fade-in` / `slide-in-from-*`
- * utilities that shadcn/ui components ship with (dialog, dropdown, sheet).
- * Without it those classes compile to nothing and every overlay pops in.
- * Tailwind v4 loads plugins from CSS, so no tailwind.config.ts is needed.
+ * tailwindcss-animate supplies `animate-in` / `fade-in` / `slide-in-from-*` for
+ * the Sheet. The Dens-UI overlays use their own `animate-pop-in` keyframes below.
  */
 @plugin "tailwindcss-animate";
 
-/* Theme is toggled by the `data-theme` attribute on <html>, so the toggle can
-   override the OS preference and `dark:` utilities follow the same source. */
+/*
+ * Theme: Dens-UI v0.2.0 (Mars Green #008C8D, Hermes orange #FF8A00 accent, soft
+ * light + near-black dark). Token names match shadcn/ui. The only difference
+ * from upstream `dens-ui.css`: dark mode is driven by `data-theme="dark"` on
+ * <html> (set before paint by the script in app/layout.tsx) instead of `.dark`.
+ * Manual toggle only: no `prefers-color-scheme` block.
+ */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-:root,
-[data-theme="light"] {
-  /*
-   * Palette: LIME FROST (Canvas / Ink / Signal lineage kept, hue replaced).
-   * `--canvas` / `--ink` / `--signal` are still documentation aliases, not the
-   * drivers: 44 `.tsx` files reach the palette through the shadcn token names
-   * below, so renaming would edit dozens of files for no visual gain.
-   *
-   * Every value here is now a FLAT HEX from the Lime Frost spec (Deny,
-   * 2026-10-15) — the previous palette derived most tokens with `color-mix`
-   * from three base colours; that indirection is gone, so a contrast number in
-   * this file can be read straight off the hex rather than recomputed.
-   *
-   * DECISION #1 (Deny): `--primary` stays INK, NOT lime. Lime enters the
-   * palette at `--ring` only. Reversing this would wash every default button
-   * pale green — do not.
-   *
-   * DECISION #3: the spec's `--ice` #B8E6EA is DROPPED — it has no partner
-   * token in this repo and nothing consumes it.
-   *
-   * DECISION #4: `--border` #D5E3C0 is 1.17:1 over `--background`, BELOW the
-   * 3:1 non-text floor and below the palette it replaces (1.49:1). Accepted by
-   * Deny; reported, not "fixed".
-   *
-   * DECISION #6: no `--success` / `--warning` / `--info` — this repo defines no
-   * partner token for them, so they are not added.
-   *
-   * `--radius` stays 0.75rem (decision Q3) — buttons are already `rounded-none`
-   * from card t_112a8db8 and must not be "tidied up" here.
-   *
-   * Contrast: all pairs re-measured from the hex below, both themes, WCAG
-   * formula. Numbers and the failing pairs are in the task's measurement table;
-   * `--border`/`--input` are the only deliberate sub-3:1 case (decision #4).
-   */
-  --canvas: #F6FAF0;
-  --ink: #1B2410;
-  --signal: #A3E635;
+:root {
+  --radius: 0.875rem;
 
-  /* `--destructive` stays RED on purpose — decision Q1. The concept doc's §3
-   * sets it to `var(--ink)`, which would make the "Hapus" button on /admin
-   * indistinguishable from "Simpan". `--destructive-foreground` is not in the
-   * Lime Frost spec; set to the theme's Canvas, mirroring `--primary-foreground`
-   * (the old #ffffff / #09090b pair kept a stale dark-theme navy that no longer
-   * matches any token here). */
-  --background: var(--canvas);
-  --foreground: var(--ink);
-  --card: #FFFFFF;
-  --card-foreground: var(--ink);
-  --popover: #FFFFFF;
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--canvas);
-  --secondary: #EAF2DD;
-  --secondary-foreground: var(--ink);
-  --muted: #EAF2DD;
-  --muted-foreground: #5A6B45;
-  /* `--accent` = spec's `--surface-alt` (decision #2), same as `--muted` here.
-   * Flat hex, so light-theme hover backgrounds are no longer an ink-mix. */
-  --accent: #EAF2DD;
-  --accent-foreground: var(--ink);
-  --destructive: #DC2626;
-  --destructive-foreground: #FFFFFF;
-  --border: #D5E3C0;
-  --input: #D5E3C0;
-  /* `--ring` light is #4D7C0F, a literal — NOT `var(--signal)`, which is the
-   * bright #A3E635 Lime and reads only 1.43:1 against this theme's Canvas
-   * (#F6FAF0), below the 3:1 non-text floor. #4D7C0F is the same green as
-   * `--link` and measures 5.05:1 on Canvas / 5.64:1 on white Card. The dark
-   * theme keeps its bright twin (see the block below) — the two themes are
-   * deliberately different values here. */
-  --ring: #4D7C0F;
-  --radius: 0.75rem;
+  /* Ground and panels */
+  --background: #edf0ef;
+  --foreground: #0f1716;
+  --surface: #f5f7f6;
+  --card: #ffffff;
+  --card-foreground: #0f1716;
+  --popover: #ffffff;
+  --popover-foreground: #0f1716;
+
+  /* Mars Green. --brand is the swatch; --primary is the AA-safe text-bearing tone */
+  --brand: #008c8d;
+  --brand-foreground: #ffffff;
+  --primary: #00797a;
+  --primary-foreground: #ffffff;
+
+  /* Neutrals, tinted toward the green */
+  --secondary: #e1e7e5;
+  --secondary-foreground: #0f1716;
+  --muted: #e6ebe9;
+  --muted-foreground: #566361;
+  --accent: #e3efeb;
+  --accent-foreground: #0f1716;
+
+  /* Hermès orange: the one accent */
+  --highlight: #ff8a00;
+  --highlight-foreground: #1f1100;
+
+  /* Mint, for soft fills and success */
+  --soft: #c0ebd7;
+  --soft-foreground: #0a4a44;
+  --success: #c0ebd7;
+  --success-foreground: #0a4a44;
+
+  /* Supporting roles from the palette sheets */
+  --warning: #ebe3a5; /* champagne */
+  --warning-foreground: #4a3f00;
+  --info: #0b3289; /* Klein blue */
+  --info-foreground: #ffffff;
+  --destructive: #a42423; /* Cartier red */
+  --destructive-foreground: #ffffff;
+
+  --border: #dbe2df;
+  --input: #cfd8d5;
+  --ring: #008c8d;
+
+  /* categorical series, fixed order; validated for CVD separation on #ffffff */
+  --chart-1: #059488;
+  --chart-2: #e16c10;
+  --chart-3: #2d54bc;
+  --chart-4: #a79300;
+  --chart-5: #c63895;
+  /* price direction; up candles are hollow, so colour is never the only cue */
+  --chart-up: #009267;
+  --chart-down: #cc3430;
+
+  --sidebar: #f6f8f7;
+  --sidebar-foreground: #0f1716;
+  --sidebar-primary: #00797a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #0f1716;
+  --sidebar-border: #dbe2df;
+  --sidebar-ring: #008c8d;
+
+  /* Icon rail: an ink column beside the sidebar */
+  --rail: #0f1716;
+  --rail-foreground: #ecf2f0;
+
+  --elevation-panel: 0 1px 2px rgb(15 23 22 / 0.04), 0 10px 28px -14px rgb(15 23 22 / 0.14);
+  --elevation-raised: 0 2px 6px rgb(15 23 22 / 0.06), 0 18px 40px -16px rgb(15 23 22 / 0.24);
 }
 
 [data-theme="dark"] {
-  /* Dark Lime Frost. Same token SET as `:root` — the two blocks must define an
-   * IDENTICAL token set or the theme breaks silently. This block replaces the
-   * `.dark` block the default shadcn setup writes: denslab drives the theme with
-   * `data-theme="dark"` on <html>, so `[data-theme="dark"]` here is already the
-   * Opsi-2 rename of `.dark` and no `.dark` block should be added later.
-   *
-   * Manual toggle ONLY (decision #5): there is NO `@media (prefers-color-scheme)`
-   * block in this file and none may be added — the OS preference is read once by
-   * the pre-paint script in `app/layout.tsx` and thereafter overridden by the
-   * stored value.
-   *
-   * `--ring` is #BEF264, the bright-Lime twin of the light theme's #4D7C0F —
-   * the only hue value that differs between themes apart from the
-   * Canvas/Ink swap. Left bright on purpose: on #0E140A it is 14.31:1.
-   */
-  --canvas: #0E140A;
-  --ink: #EEF5E4;
-  --signal: #BEF264;
+  --background: #0c0b0b;
+  --foreground: #ecf2f0;
+  --surface: #121514;
+  --card: #161918;
+  --card-foreground: #ecf2f0;
+  --popover: #1b1f1e;
+  --popover-foreground: #ecf2f0;
 
-  --background: var(--canvas);
-  --foreground: var(--ink);
-  --card: #151D0F;
-  --card-foreground: var(--ink);
-  --popover: #151D0F;
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--canvas);
-  --secondary: #1E2916;
-  --secondary-foreground: var(--ink);
-  --muted: #1E2916;
-  --muted-foreground: #9DB088;
-  /* `--accent` = spec's `--surface-alt` (decision #2) in dark. */
-  --accent: #1E2916;
-  --accent-foreground: var(--ink);
-  /* Red kept (decision Q1); #F87171 is the dark-theme legibility twin. */
-  --destructive: #F87171;
-  --destructive-foreground: #0E140A;
-  --border: #2E3D21;
-  --input: #2E3D21;
-  --ring: var(--signal);
-  /* Declared here too, unchanged: `--radius` is theme-independent, but both
-   * blocks must define the same token SET or parity checks and future readers
-   * cannot tell a deliberate omission from a forgotten one. */
-  --radius: 0.75rem;
+  --brand: #008c8d;
+  --brand-foreground: #ffffff;
+  --primary: #19a3a4;
+  --primary-foreground: #031414;
+
+  --secondary: #242a29;
+  --secondary-foreground: #ecf2f0;
+  --muted: #1e2322;
+  --muted-foreground: #9aa8a5;
+  --accent: #1f2b29;
+  --accent-foreground: #ecf2f0;
+
+  --highlight: #ff9a1f;
+  --highlight-foreground: #1f1100;
+
+  --soft: #123f3a;
+  --soft-foreground: #c0ebd7;
+  --success: #123f3a;
+  --success-foreground: #c0ebd7;
+
+  --warning: #39340f;
+  --warning-foreground: #ebe3a5;
+  --info: #15296a;
+  --info-foreground: #cfdaff;
+  --destructive: #f74835; /* pomegranate reads better on black */
+  --destructive-foreground: #200604;
+
+  --border: #262c2b;
+  --input: #303736;
+  --ring: #19a3a4;
+
+  --chart-1: #00a0a1;
+  --chart-2: #de7515;
+  --chart-3: #456ed1;
+  --chart-4: #a5931b;
+  --chart-5: #ca449a;
+  --chart-up: #24ab7e;
+  --chart-down: #e24942;
+
+  --sidebar: #111413;
+  --sidebar-foreground: #ecf2f0;
+  --sidebar-primary: #19a3a4;
+  --sidebar-primary-foreground: #031414;
+  --sidebar-accent: #1c2120;
+  --sidebar-accent-foreground: #ecf2f0;
+  --sidebar-border: #232928;
+  --sidebar-ring: #19a3a4;
+
+  --rail: #1b1f1e;
+  --rail-foreground: #ecf2f0;
+
+  --elevation-panel: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  --elevation-raised: 0 2px 6px rgb(0 0 0 / 0.5), 0 20px 44px -16px rgb(0 0 0 / 0.8);
 }
 
 @theme inline {
-  /*
-   * shadcn/ui tokens → Tailwind utilities (`bg-background`, `text-muted-foreground`,
-   * `rounded-lg`, …). Mapped here, never redeclared: the values live in the
-   * `:root` / `[data-theme="dark"]` blocks above.
-   */
+  --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
   --color-background: var(--background);
-  /* `--color-foreground` was missing from this map, so Tailwind generated no
-     `.text-foreground` (or `/80`) rule at all — silent, like every other
-     un-mapped token. Found while verifying the navbar's inactive-link colour. */
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -156,47 +177,79 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-soft: var(--soft);
+  --color-soft-foreground: var(--soft-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-up: var(--chart-up);
+  --color-chart-down: var(--chart-down);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-rail: var(--rail);
+  --color-rail-foreground: var(--rail-foreground);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 14px);
 
-  /*
-   * Type token. Same value Tailwind v4 already ships as its `--font-mono`
-   * default (node_modules/tailwindcss/theme.css), declared locally on purpose:
-   * no webfont is loaded anywhere in this repo (`font-audit.md`, t_f3c0bb29),
-   * so the stack must resolve to fonts already on the visitor's machine. Making
-   * it explicit means a future Tailwind default change cannot silently swap the
-   * mono face out from under the 4 call sites (ui/label, donate-button,
-   * prompt-panel x2). No download, no build step, no dependency.
-   */
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    "Courier New", monospace;
+  --shadow-panel: var(--elevation-panel);
+  --shadow-raised: var(--elevation-raised);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pop-in: dens-pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pop-out: dens-pop-out 120ms ease-in forwards;
+  --animate-fade-in: dens-fade-in 180ms ease-out;
+  --animate-fade-out: dens-fade-out 120ms ease-in forwards;
+  --animate-shimmer: dens-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  --animate-eq: dens-eq 0.9s ease-in-out infinite;
 }
 
-/*
- * Reduced motion. Tailwind's `animate-pulse` (shadcn Skeleton), every spinner,
- * and all transition-based hovers move by design, so a blanket rule is the only
- * way to catch all of them plus anything added later. It is unlayered on
- * purpose: unlayered declarations outrank `@layer utilities`, which is what
- * lets it win over the utilities without an `!important` arms race.
- */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+@keyframes dens-pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.97); }
 }
+@keyframes dens-pop-out {
+  to { opacity: 0; transform: translateY(2px) scale(0.98); }
+}
+@keyframes dens-fade-in {
+  from { opacity: 0; }
+}
+@keyframes dens-fade-out {
+  to { opacity: 0; }
+}
+@keyframes dens-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+@keyframes dens-eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
 
 @layer base {
   html {
@@ -211,6 +264,8 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
+    font-family: var(--font-sans);
+    caret-color: var(--primary);
   }
 
   /* Anchor jumps and scroll-to-top glide, except for readers who opt out. */
@@ -234,8 +289,8 @@
   }
 
   ::selection {
-    background-color: var(--primary);
-    color: var(--primary-foreground);
+    background: color-mix(in srgb, var(--brand) 26%, transparent);
+    color: var(--foreground);
   }
 
   /*
@@ -249,17 +304,9 @@
     cursor: pointer;
   }
 
-  /*
-   * Focus ring stays visible in both themes. The ring is drawn outside the
-   * element (offset 2px), so it sits on the page background and has to clear
-   * 3:1 against that surface. Re-measured for the Lime Frost palette:
-   * light `--ring` #4D7C0F on Canvas #F6FAF0 is 5.05:1 (5.64:1 on the white
-   * Card), dark #BEF264 on #0E140A is 14.31:1. Both clear the non-text floor.
-   * The light value used to be `var(--signal)` #A3E635 at 1.43:1 — a
-   * regression against the palette it replaced; see the `:root` block.
-   */
+  /* Focus ring: Mars Green in light, its lighter twin in dark (see --ring). */
   :focus-visible {
-    outline: 3px solid var(--ring);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 }
@@ -506,7 +553,7 @@
  * terminal caret without looking like a stray character, and it does not
  * collide with the baseline descenders or the period.
  *
- * Colour: `--foreground`, not `--signal`. The headline is ink on canvas; a
+ * Colour: `--foreground`, not the brand colour. The headline is ink on canvas; a
  * green caret would read as a second, competing accent in a palette that only
  * has one (Signal is reserved for interactive affordances such as the focus
  * ring).

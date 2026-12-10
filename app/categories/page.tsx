@@ -30,7 +30,7 @@ export default async function CategoriesPage() {
           <span>Categories</span>
         </nav>
 
-        <h1 className="text-3xl font-semibold tracking-tight leading-tight sm:text-4xl lg:text-5xl font-mono">
+        <h1 className="text-3xl font-semibold tracking-tight leading-tight sm:text-4xl lg:text-5xl">
           Browse by category
         </h1>
         <p className="text-muted-foreground mt-3 text-sm">
@@ -51,13 +51,13 @@ export default async function CategoriesPage() {
               >
                 <div className="space-y-2">
                   <Badge>Category</Badge>
-                  <h2 className="text-2xl font-semibold leading-tight sm:text-3xl font-mono">
+                  <h2 className="text-2xl font-semibold leading-tight sm:text-3xl">
                     {category}
                   </h2>
                   <p className="text-muted-foreground text-sm">
                     {CATEGORY_DESCRIPTIONS[category]}
                   </p>
-                  <p className="text-muted-foreground font-mono text-sm">
+                  <p className="text-muted-foreground text-sm">
                     {count} {count === 1 ? "entry" : "entries"}
                   </p>
                 </div>

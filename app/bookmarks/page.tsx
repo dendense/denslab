@@ -30,7 +30,7 @@ export default async function BookmarksPage() {
       <header className="mb-8 max-w-2xl sm:mb-10">
         <Badge>Saved</Badge>
 
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight leading-tight sm:text-4xl lg:text-5xl font-mono">
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight leading-tight sm:text-4xl lg:text-5xl">
           Bookmarks
         </h1>
         <p className="text-muted-foreground mt-3 text-sm">

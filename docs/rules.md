@@ -30,7 +30,13 @@ AI-generated dan fotografi konseptual.
 `revalidateTag(tag)` satu argumen sudah deprecated — gunakan
 `revalidateTag(tag, "max")`.
 
-## 3. Desain: shadcn/ui + Palet Premium
+## 3. Desain: Dens-UI
+
+> **Terbaru:** UI memakai **Dens-UI** v0.2.0 (`Denslab - Design/dens-ui`): Mars Green
+> `#008C8D`, aksen Hermès orange `#FF8A00`, font Figtree + JetBrains Mono. Token ada
+> di `app/globals.css` (nama token shadcn sama; dark mode via `data-theme="dark"`).
+> Komponen di `components/ui/` disalin dari Dens-UI. Tabel palet di bawah adalah
+> riwayat lama dan sudah tidak berlaku.
 
 Gaya visual = **default shadcn/ui mentah** di atas palet premium denslab. Tidak ada
 utility desain kustom: seluruh styling memakai kelas Tailwind bawaan dan token
