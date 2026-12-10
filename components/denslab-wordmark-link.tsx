@@ -46,7 +46,7 @@ export function DenslabWordmarkLink({ className }: DenslabWordmarkLinkProps) {
       aria-label="denslab — home"
       className={cn(
         "inline-flex items-center",
-        "text-xl leading-none font-semibold tracking-tight",
+        "text-xl leading-none font-bold tracking-[-0.03em]",
         "text-foreground transition-opacity hover:opacity-80",
         className,
       )}

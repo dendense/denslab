@@ -156,7 +156,7 @@ function NavItem({
         aria-current={active ? "page" : undefined}
         className={cn(
           navLink,
-          "rounded-md px-4 transition-colors",
+          "rounded-full px-4 transition-colors",
           active
             ? "bg-primary text-primary-foreground"
             : "text-foreground/80 hover:bg-accent hover:text-accent-foreground",
@@ -214,7 +214,7 @@ export function SiteHeader() {
           rel="noopener noreferrer"
           className={cn(
             navLink,
-            "rounded-md px-4 transition-colors",
+            "rounded-full px-4 transition-colors",
             "text-foreground/80 hover:bg-accent hover:text-accent-foreground",
           )}
         >
@@ -270,7 +270,7 @@ export function SiteHeader() {
    * z-40 stays: the Sheet still has to slide over the bar.
    */
   return (
-    <header className="z-40 border-b border-border bg-background py-2 sm:py-3">
+    <header className="z-40 border-b border-border/70 bg-surface py-2 sm:py-3">
       <nav
         aria-label="Main navigation"
         className="relative flex w-full items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-10"

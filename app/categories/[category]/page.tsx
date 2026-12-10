@@ -76,7 +76,7 @@ export default async function CategoryPage({
 
         <Badge>Category</Badge>
 
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight leading-tight sm:text-4xl lg:text-5xl font-mono">
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight leading-tight sm:text-4xl lg:text-5xl">
           {category}
         </h1>
         <p className="text-muted-foreground mt-3 text-sm">
