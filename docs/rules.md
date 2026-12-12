@@ -32,7 +32,9 @@ AI-generated dan fotografi konseptual.
 
 ## 3. Desain: Dens-UI
 
-UI memakai **Dens-UI** v0.2.0 (repo `dendense/dens-ui`). Token warna ada di
+UI memakai komponen **Dens-UI** v0.2.0 (repo `dendense/dens-ui`) dengan palet
+merek denslab: **navy** dari logo sebagai warna utama dan **oranye** sebagai aksen,
+bukan Mars Green bawaan Dens-UI. Token warna ada di
 `app/globals.css` dengan nama token shadcn yang sama, sehingga kelas seperti
 `bg-primary` atau `text-muted-foreground` tetap berlaku. Komponen di
 `components/ui/` disalin dari Dens-UI dan memakai paket `radix-ui` (bukan
@@ -43,18 +45,18 @@ ada di Dens-UI, jadi ketiganya dibuat ulang di sini dengan gaya Dens-UI.
 
 | Token | Light | Dark | Peran |
 |---|---|---|---|
-| `--background` | `#edf0ef` | `#0c0b0b` | Latar halaman |
-| `--surface` | `#f5f7f6` | `#121514` | Area inset, bar navigasi |
-| `--card` | `#ffffff` | `#161918` | Kartu/panel |
-| `--foreground` | `#0f1716` | `#ecf2f0` | Teks utama |
-| `--brand` | `#008c8d` | `#008c8d` | Warna merek (swatch, blok besar) |
-| `--primary` | `#00797a` | `#19a3a4` | Aksi utama, teks di atas latar |
+| `--background` | `#eef0f4` | `#0b0c10` | Latar halaman |
+| `--surface` | `#f5f6f9` | `#11141b` | Area inset, bar navigasi |
+| `--card` | `#ffffff` | `#151922` | Kartu/panel |
+| `--foreground` | `#0f1626` | `#ecf0f7` | Teks utama |
+| `--brand` | `#213b78` | `#2a4a8f` | Navy merek dari logo denslab (swatch, blok besar) |
+| `--primary` | `#1d346b` | `#8fb0ec` | Aksi utama, teks di atas latar |
 | `--highlight` | `#ff8a00` | `#ff9a1f` | Satu aksen oranye |
-| `--soft` | `#c0ebd7` | `#123f3a` | Isian lembut, badge kategori |
-| `--accent` | `#e3efeb` | `#1f2b29` | Surface hover/focus (netral, bukan aksi) |
-| `--muted-foreground` | `#566361` | `#9aa8a5` | Teks redup |
+| `--soft` | `#ffe6c7` | `#3a2410` | Isian oranye lembut, badge kategori |
+| `--accent` | `#e6ebf4` | `#1e2534` | Surface hover/focus (netral, bukan aksi) |
+| `--muted-foreground` | `#566074` | `#9aa3b5` | Teks redup |
 | `--destructive` | `#a42423` | `#f74835` | Aksi merusak |
-| `--ring` | `#008c8d` | `#19a3a4` | Cincin focus |
+| `--ring` | `#213b78` | `#8fb0ec` | Cincin focus |
 | `--radius` | `0.875rem` | `0.875rem` | Radius dasar |
 
 Daftar lengkap (chart, sidebar, rail, elevasi) ada di `app/globals.css`.

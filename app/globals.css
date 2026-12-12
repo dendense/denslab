@@ -3,10 +3,12 @@
 @import "@fontsource-variable/jetbrains-mono";
 
 /*
- * Theme: Dens-UI v0.2.0 (Mars Green #008C8D, Hermes orange #FF8A00 accent, soft
- * light + near-black dark). Token names match shadcn/ui. The only difference
- * from upstream `dens-ui.css`: dark mode is driven by `data-theme="dark"` on
- * <html> (set before paint by the script in app/layout.tsx) instead of `.dark`.
+ * Theme: Dens-UI v0.2.0 components on the denslab brand palette: navy (from the
+ * denslab logo) as the brand and primary, Hermès orange #FF8A00 as the one
+ * accent and the soft fill, cool grey neutrals, near-black dark. Upstream
+ * Dens-UI is Mars Green; denslab swaps the colour tokens only, the token names
+ * still match shadcn/ui. Dark mode is driven by `data-theme="dark"` on <html>
+ * (set before paint by the script in app/layout.tsx) instead of `.dark`.
  * Manual toggle only: no `prefers-color-scheme` block.
  */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -15,35 +17,36 @@
   --radius: 0.875rem;
 
   /* Ground and panels */
-  --background: #edf0ef;
-  --foreground: #0f1716;
-  --surface: #f5f7f6;
+  --background: #eef0f4;
+  --foreground: #0f1626;
+  --surface: #f5f6f9;
   --card: #ffffff;
-  --card-foreground: #0f1716;
+  --card-foreground: #0f1626;
   --popover: #ffffff;
-  --popover-foreground: #0f1716;
+  --popover-foreground: #0f1626;
 
-  /* Mars Green. --brand is the swatch; --primary is the AA-safe text-bearing tone */
-  --brand: #008c8d;
+  /* denslab navy (logo). --brand is the swatch; --primary is the text-bearing tone */
+  --brand: #213b78;
   --brand-foreground: #ffffff;
-  --primary: #00797a;
+  --primary: #1d346b;
   --primary-foreground: #ffffff;
 
-  /* Neutrals, tinted toward the green */
-  --secondary: #e1e7e5;
-  --secondary-foreground: #0f1716;
-  --muted: #e6ebe9;
-  --muted-foreground: #566361;
-  --accent: #e3efeb;
-  --accent-foreground: #0f1716;
+  /* Neutrals, tinted cool toward the navy */
+  --secondary: #e2e6ee;
+  --secondary-foreground: #0f1626;
+  --muted: #e7eaf0;
+  --muted-foreground: #566074;
+  --accent: #e6ebf4;
+  --accent-foreground: #0f1626;
 
   /* Hermès orange: the one accent */
   --highlight: #ff8a00;
   --highlight-foreground: #1f1100;
 
-  /* Mint, for soft fills and success */
-  --soft: #c0ebd7;
-  --soft-foreground: #0a4a44;
+  /* Soft orange tint, for soft fills (category badges) */
+  --soft: #ffe6c7;
+  --soft-foreground: #6b3a00;
+  /* Mint stays for success only */
   --success: #c0ebd7;
   --success-foreground: #0a4a44;
 
@@ -55,9 +58,9 @@
   --destructive: #a42423; /* Cartier red */
   --destructive-foreground: #ffffff;
 
-  --border: #dbe2df;
-  --input: #cfd8d5;
-  --ring: #008c8d;
+  --border: #dce1ea;
+  --input: #d0d6e1;
+  --ring: #213b78;
 
   /* categorical series, fixed order; validated for CVD separation on #ffffff */
   --chart-1: #059488;
@@ -69,49 +72,49 @@
   --chart-up: #009267;
   --chart-down: #cc3430;
 
-  --sidebar: #f6f8f7;
-  --sidebar-foreground: #0f1716;
-  --sidebar-primary: #00797a;
+  --sidebar: #f6f7fa;
+  --sidebar-foreground: #0f1626;
+  --sidebar-primary: #1d346b;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #ffffff;
-  --sidebar-accent-foreground: #0f1716;
-  --sidebar-border: #dbe2df;
-  --sidebar-ring: #008c8d;
+  --sidebar-accent-foreground: #0f1626;
+  --sidebar-border: #dce1ea;
+  --sidebar-ring: #213b78;
 
   /* Icon rail: an ink column beside the sidebar */
-  --rail: #0f1716;
-  --rail-foreground: #ecf2f0;
+  --rail: #0f1626;
+  --rail-foreground: #ecf0f7;
 
-  --elevation-panel: 0 1px 2px rgb(15 23 22 / 0.04), 0 10px 28px -14px rgb(15 23 22 / 0.14);
-  --elevation-raised: 0 2px 6px rgb(15 23 22 / 0.06), 0 18px 40px -16px rgb(15 23 22 / 0.24);
+  --elevation-panel: 0 1px 2px rgb(15 22 38 / 0.04), 0 10px 28px -14px rgb(15 22 38 / 0.14);
+  --elevation-raised: 0 2px 6px rgb(15 22 38 / 0.06), 0 18px 40px -16px rgb(15 22 38 / 0.24);
 }
 
 [data-theme="dark"] {
-  --background: #0c0b0b;
-  --foreground: #ecf2f0;
-  --surface: #121514;
-  --card: #161918;
-  --card-foreground: #ecf2f0;
-  --popover: #1b1f1e;
-  --popover-foreground: #ecf2f0;
+  --background: #0b0c10;
+  --foreground: #ecf0f7;
+  --surface: #11141b;
+  --card: #151922;
+  --card-foreground: #ecf0f7;
+  --popover: #1a1f2a;
+  --popover-foreground: #ecf0f7;
 
-  --brand: #008c8d;
+  --brand: #2a4a8f;
   --brand-foreground: #ffffff;
-  --primary: #19a3a4;
-  --primary-foreground: #031414;
+  --primary: #8fb0ec;
+  --primary-foreground: #0b1530;
 
-  --secondary: #242a29;
-  --secondary-foreground: #ecf2f0;
-  --muted: #1e2322;
-  --muted-foreground: #9aa8a5;
-  --accent: #1f2b29;
-  --accent-foreground: #ecf2f0;
+  --secondary: #232937;
+  --secondary-foreground: #ecf0f7;
+  --muted: #1c2230;
+  --muted-foreground: #9aa3b5;
+  --accent: #1e2534;
+  --accent-foreground: #ecf0f7;
 
   --highlight: #ff9a1f;
   --highlight-foreground: #1f1100;
 
-  --soft: #123f3a;
-  --soft-foreground: #c0ebd7;
+  --soft: #3a2410;
+  --soft-foreground: #ffd4a3;
   --success: #123f3a;
   --success-foreground: #c0ebd7;
 
@@ -122,9 +125,9 @@
   --destructive: #f74835; /* pomegranate reads better on black */
   --destructive-foreground: #200604;
 
-  --border: #262c2b;
-  --input: #303736;
-  --ring: #19a3a4;
+  --border: #252c3a;
+  --input: #2f3748;
+  --ring: #8fb0ec;
 
   --chart-1: #00a0a1;
   --chart-2: #de7515;
@@ -134,17 +137,17 @@
   --chart-up: #24ab7e;
   --chart-down: #e24942;
 
-  --sidebar: #111413;
-  --sidebar-foreground: #ecf2f0;
-  --sidebar-primary: #19a3a4;
-  --sidebar-primary-foreground: #031414;
-  --sidebar-accent: #1c2120;
-  --sidebar-accent-foreground: #ecf2f0;
-  --sidebar-border: #232928;
-  --sidebar-ring: #19a3a4;
+  --sidebar: #10131a;
+  --sidebar-foreground: #ecf0f7;
+  --sidebar-primary: #8fb0ec;
+  --sidebar-primary-foreground: #0b1530;
+  --sidebar-accent: #1b2130;
+  --sidebar-accent-foreground: #ecf0f7;
+  --sidebar-border: #222938;
+  --sidebar-ring: #8fb0ec;
 
-  --rail: #1b1f1e;
-  --rail-foreground: #ecf2f0;
+  --rail: #1a1f2a;
+  --rail-foreground: #ecf0f7;
 
   --elevation-panel: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
   --elevation-raised: 0 2px 6px rgb(0 0 0 / 0.5), 0 20px 44px -16px rgb(0 0 0 / 0.8);
@@ -329,7 +332,7 @@
     cursor: pointer;
   }
 
-  /* Focus ring: Mars Green in light, its lighter twin in dark (see --ring). */
+  /* Focus ring: navy in light, its lighter blue twin in dark (see --ring). */
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
@@ -579,7 +582,7 @@
  * collide with the baseline descenders or the period.
  *
  * Colour: `--foreground`, not the brand colour. The headline is ink on canvas; a
- * green caret would read as a second, competing accent in a palette that only
+ * brand-coloured caret would read as a second, competing accent in a palette that only
  * has one (Signal is reserved for interactive affordances such as the focus
  * ring).
  *
