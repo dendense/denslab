@@ -250,6 +250,28 @@
   50% { transform: scaleY(1); }
 }
 
+/*
+ * Reduced motion. Tailwind's `animate-pulse`, the Dens-UI `animate-pop-in` /
+ * `animate-fade-in` overlays, the Sheet slide, the hero typing effect and caret,
+ * and all transition-based hovers move by design, so a blanket rule is the only
+ * way to catch all of them plus anything added later. It is unlayered on
+ * purpose: unlayered declarations outrank `@layer utilities`, which is what
+ * lets it win over the utilities without an `!important` arms race.
+ *
+ * The Dens-UI merge (PR #1) dropped this block by accident; the hero comment at
+ * the bottom of this file still depends on it. Do not remove it.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 
 @layer base {
   html {
