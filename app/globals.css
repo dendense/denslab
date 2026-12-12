@@ -3,12 +3,6 @@
 @import "@fontsource-variable/jetbrains-mono";
 
 /*
- * tailwindcss-animate supplies `animate-in` / `fade-in` / `slide-in-from-*` for
- * the Sheet. The Dens-UI overlays use their own `animate-pop-in` keyframes below.
- */
-@plugin "tailwindcss-animate";
-
-/*
  * Theme: Dens-UI v0.2.0 (Mars Green #008C8D, Hermes orange #FF8A00 accent, soft
  * light + near-black dark). Token names match shadcn/ui. The only difference
  * from upstream `dens-ui.css`: dark mode is driven by `data-theme="dark"` on
@@ -227,6 +221,9 @@
   --animate-fade-out: dens-fade-out 120ms ease-in forwards;
   --animate-shimmer: dens-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   --animate-eq: dens-eq 0.9s ease-in-out infinite;
+  /* Sheet panels: the side sets `--dens-slide-from` (see components/ui/sheet.tsx). */
+  --animate-slide-in: dens-slide-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-out: dens-slide-out 200ms ease-in forwards;
 }
 
 @keyframes dens-pop-in {
@@ -244,6 +241,12 @@
 @keyframes dens-shimmer {
   from { background-position: 150% 0; }
   to { background-position: -50% 0; }
+}
+@keyframes dens-slide-in {
+  from { transform: var(--dens-slide-from, translateX(100%)); }
+}
+@keyframes dens-slide-out {
+  to { transform: var(--dens-slide-from, translateX(100%)); }
 }
 @keyframes dens-eq {
   0%, 100% { transform: scaleY(0.35); }
