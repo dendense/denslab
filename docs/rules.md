@@ -18,9 +18,9 @@ AI-generated dan fotografi konseptual.
 | Lapisan | Teknologi | Versi |
 |---|---|---|
 | Framework | Next.js App Router + Turbopack | 16.3.6 |
-| UI | React + shadcn/ui (primitif di `components/ui/`) | 19.2.8 |
+| UI | React + Dens-UI (gaya shadcn, primitif di `components/ui/`) | 19.2.8 |
 | Styling | Tailwind CSS | v4 |
-| Animasi | Framer Motion + `tailwindcss-animate` | 13.x |
+| Animasi | Framer Motion + keyframe Dens-UI di `app/globals.css` | 13.x |
 | Ikon | Lucide React | 1.x |
 | Database & Auth | Supabase (PostgreSQL + GoTrue) | supabase-js 2.x |
 | Hosting gambar | Imgur (`i.imgur.com`) | — |
@@ -32,73 +32,61 @@ AI-generated dan fotografi konseptual.
 
 ## 3. Desain: Dens-UI
 
-> **Terbaru:** UI memakai **Dens-UI** v0.2.0 (`Denslab - Design/dens-ui`): Mars Green
-> `#008C8D`, aksen Hermès orange `#FF8A00`, font Figtree + JetBrains Mono. Token ada
-> di `app/globals.css` (nama token shadcn sama; dark mode via `data-theme="dark"`).
-> Komponen di `components/ui/` disalin dari Dens-UI. Tabel palet di bawah adalah
-> riwayat lama dan sudah tidak berlaku.
+UI memakai komponen **Dens-UI** v0.2.0 (repo `dendense/dens-ui`) dengan palet
+merek denslab: **navy** dari logo sebagai warna utama dan **oranye** sebagai aksen,
+bukan Mars Green bawaan Dens-UI. Token warna ada di
+`app/globals.css` dengan nama token shadcn yang sama, sehingga kelas seperti
+`bg-primary` atau `text-muted-foreground` tetap berlaku. Komponen di
+`components/ui/` disalin dari Dens-UI dan memakai paket `radix-ui` (bukan
+`@radix-ui/react-*` satu per satu). Sheet, Pagination dan NavigationMenu tidak
+ada di Dens-UI, jadi ketiganya dibuat ulang di sini dengan gaya Dens-UI.
 
-Gaya visual = **default shadcn/ui mentah** di atas palet premium denslab. Tidak ada
-utility desain kustom: seluruh styling memakai kelas Tailwind bawaan dan token
-shadcn di `app/globals.css`. Komponen primitif ada di `components/ui/`.
-
-### Token warna
+### Token warna (inti)
 
 | Token | Light | Dark | Peran |
 |---|---|---|---|
-| `--background` | `#fafafa` | `#09090b` | Latar halaman |
-| `--card` | `#ffffff` | `#18181b` | Surface kartu/panel |
-| `--foreground` | `#09090b` | `#fafafa` | Teks utama |
-| `--primary` | `#2563eb` | **`#3b82f6`** | Aksi utama — biru merek denslab |
-| `--primary-foreground` | `#ffffff` | `#0b1220` | Teks di atas `--primary` |
-| `--secondary` | `#f4f4f5` | `#27272a` | Surface sekunder |
-| `--muted` | `#f4f4f5` | `#27272a` | Surface redup (placeholder, skeleton) |
-| `--muted-foreground` | `#52525b` | `#a1a1aa` | Teks redup |
-| `--accent` | `#f4f4f5` | `#27272a` | **Netral abu**, bukan biru — hover/focus surface |
-| `--border` | `#e4e4e7` | `#27272a` | Garis border |
-| `--input` | `#e4e4e7` | `#27272a` | Border input |
-| `--ring` | `#2563eb` | `#3b82f6` | Cincin focus |
-| `--destructive` | `#dc2626` | `#ef4444` | Aksi merusak |
-| `--radius` | `0.75rem` | `0.75rem` | Radius sudut, sama di dua mode |
+| `--background` | `#eef0f4` | `#0b0c10` | Latar halaman |
+| `--surface` | `#f5f6f9` | `#11141b` | Area inset, bar navigasi |
+| `--card` | `#ffffff` | `#151922` | Kartu/panel |
+| `--foreground` | `#0f1626` | `#ecf0f7` | Teks utama |
+| `--brand` | `#213b78` | `#2a4a8f` | Navy merek dari logo denslab (swatch, blok besar) |
+| `--primary` | `#1d346b` | `#8fb0ec` | Aksi utama, teks di atas latar |
+| `--highlight` | `#ff8a00` | `#ff9a1f` | Satu aksen oranye |
+| `--soft` | `#ffe6c7` | `#3a2410` | Isian oranye lembut, badge kategori |
+| `--accent` | `#e6ebf4` | `#1e2534` | Surface hover/focus (netral, bukan aksi) |
+| `--muted-foreground` | `#566074` | `#9aa3b5` | Teks redup |
+| `--destructive` | `#a42423` | `#f74835` | Aksi merusak |
+| `--ring` | `#213b78` | `#8fb0ec` | Cincin focus |
+| `--radius` | `0.875rem` | `0.875rem` | Radius dasar |
 
-`--accent` sengaja **netral**, bukan biru: ia dipakai sebagai surface hover/focus
-(`hover:bg-accent`, `focus:bg-accent`), sehingga tidak boleh bersaing dengan
-`--primary` yang menandai aksi utama.
-
-Token ditulis dalam **HEX**, bukan OKLCH bawaan shadcn, agar palet premium tetap
-jadi satu-satunya sumber kebenaran. `--primary-foreground` dark (`#0b1220`) dan
-light (`#ffffff`) juga nilai denslab sendiri, bukan nilai referensi shadcn.
-
-Wrapper Obsidian (`--obsidian-discover-*`) masih ada di `app/globals.css` untuk
-kompatibilitas `components/block/discover-button.css`. Jangan dibuang tanpa
-memindahkan komponennya.
+Daftar lengkap (chart, sidebar, rail, elevasi) ada di `app/globals.css`.
 
 ### Aturan styling
 
-| Kebutuhan | Cara sekarang (bawaan Tailwind/shadcn) |
+| Kebutuhan | Cara sekarang |
 |---|---|
-| Border | **1px** Tailwind default — `border`, `border-b`, `border-t`, `border-l` |
-| Radius | `rounded-sm` / `rounded-md` / `rounded-lg` / `rounded-xl` → turunan `--radius` |
-| Elevasi | `shadow-sm` / `shadow` / `shadow-md` / `shadow-lg` (blur lembut) |
-| Hover/active | `hover:bg-accent/50`, `focus:bg-accent`, `transition-colors` |
-| Loading | `animate-pulse bg-muted` |
-| Gambar tidak tersedia | `bg-muted` |
-| Aksen hover pada border | `hover:border-primary` / `hover:border-accent` |
-| Focus | `focus-visible:ring-2 ring-ring ring-offset-2 ring-offset-background` |
+| Bentuk | Tombol, badge, item nav aktif dan pagination berbentuk pill (`rounded-full`); input `rounded-lg`; kartu `rounded-2xl`; dialog `rounded-3xl` |
+| Garis | Hairline 1px dengan opasitas dikurangi, mis. `border-border/70`, `ring-1 ring-border/60` |
+| Elevasi | `shadow-panel` untuk panel, `shadow-raised` untuk menu, dialog, sheet |
+| Hover/active | `hover:bg-accent`, tombol `active:translate-y-px` |
+| Loading | `Skeleton` (`animate-shimmer`, `animate-pulse`) |
+| Overlay masuk/keluar | `animate-pop-in`/`pop-out`, `animate-fade-in`/`fade-out`, Sheet `animate-slide-in`/`slide-out` (keyframe sendiri, tanpa `tailwindcss-animate`) |
+| Focus | `focus-visible:ring-2 ring-ring`, outline global 2px `--ring` |
 
-Radius turunan didefinisikan di `app/globals.css`:
-`--radius-sm: calc(var(--radius) - 4px)`, `--radius-md: calc(var(--radius) - 2px)`,
-`--radius-lg: var(--radius)`, `--radius-xl: calc(var(--radius) + 4px)`.
+### Gerak (reduced motion)
+
+`app/globals.css` punya aturan global `@media (prefers-reduced-motion: reduce)`
+yang memendekkan semua animasi dan transisi menjadi 0.01ms. Aturan ini wajib ada:
+efek ketik di hero, kursor berkedip, slide Sheet dan pop-in dialog bergantung
+padanya. Jangan dihapus saat mengganti tema.
 
 ### Tipografi
 
-- Body/display: **stack font sistem** dari Tailwind v4 — `-apple-system`,
-  `BlinkMacSystemFont`, `"Segoe UI"`, `Roboto`, dll. `app/layout.tsx` **tidak**
-  memuat `next/font` apa pun.
-- Mono: `font-mono` bawaan Tailwind (`ui-monospace, SFMono-Regular, Menlo, ...`).
-  Pakai **hanya** untuk teks semantik mono: prompt, metadata, dan `<code>`.
-- Heading memakai `font-semibold` + **`tracking-tight`**. Tidak ada `tracking-wide`.
-- Tidak ada kelas `font-display` dan tidak ada webfont kustom.
+- Body/display: **Figtree** (`@fontsource-variable/figtree`).
+- Mono: **JetBrains Mono** (`@fontsource-variable/jetbrains-mono`). Pakai hanya
+  untuk teks semantik mono: prompt, metadata, dan `<code>`.
+- Kedua font diimpor di atas `app/globals.css` dan dipetakan ke `--font-sans`
+  dan `--font-mono`.
 
 ### Tema
 

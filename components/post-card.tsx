@@ -85,10 +85,17 @@ export function PostCard({
           {post.category}
         </Badge>
 
-        {/* Caption pill: title and date float over the photo's lower edge. */}
-        <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-2">
-          <div className="bg-card/90 text-card-foreground flex min-w-0 items-baseline gap-2 rounded-full px-3.5 py-1.5 backdrop-blur-md">
-            <h2 className="truncate text-sm font-semibold leading-snug tracking-[-0.01em]">
+        {/* Caption pill: title and date float over the photo's lower edge.
+            Long titles wrap to a second line and are clamped there (not cut to
+            one line); `title` keeps the full text on hover. The radius steps
+            down from a pill to rounded-2xl so a two-line caption still looks
+            deliberate. */}
+        <div className="absolute inset-x-2.5 bottom-2.5 flex items-end justify-between gap-2">
+          <div className="bg-card/90 text-card-foreground flex min-w-0 items-baseline gap-2 rounded-2xl px-3.5 py-1.5 backdrop-blur-md">
+            <h2
+              title={post.title}
+              className="line-clamp-2 min-w-0 text-sm font-semibold leading-snug tracking-[-0.01em] break-words"
+            >
               {post.title}
             </h2>
             {/* `<time>`: the visible dd/mm/yyyy reads as bare numbers to assistive

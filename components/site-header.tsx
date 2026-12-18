@@ -289,7 +289,7 @@ export function SiteHeader() {
                     trigger sits beside `ThemeToggle` with no other filled
                     control, so `ghost` would leave a bare glyph. Size stays
                     `h-11 w-11` (44x44, WCAG 2.5.8), label stays, and
-                    `rounded-none` comes from the Button base. Only this trigger
+                    the round `rounded-full` pill comes from the Button base. Only this trigger
                     changes; Login/Donate/ThemeToggle/Search keep their own. */}
                 <Button
                   variant="default"
